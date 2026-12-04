@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ti60 FPGA Development Board</title>
+<meta name="description" content="Custom development board built around the Efinix Titanium Ti60F256C4 FPGA, with an STM32G431 microcontroller.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mask:#062a22;      /* solder mask */
+  --mask-2:#0a3a30;
+  --silk:#eef3e4;      /* silkscreen */
+  --muted:#9fb8ac;
+  --copper:#d08a3c;
+  --gold:#f2c46d;
+  --signal:#5ff0d0;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--mask);color:var(--silk);font:400 17px/1.65 var(--body);overflow-x:hidden}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;padding:90px 22px 70px;
+  background:radial-gradient(ellipse at 50% 45%,var(--mask-2) 0%,var(--mask) 70%)}
+.hero svg.board{position:absolute;inset:0;width:100%;height:100%}
+.trace{fill:none;stroke:var(--copper);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.75;
+  stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.8s cubic-bezier(.6,.05,.2,1) forwards;animation-delay:var(--d)}
+.pulse{fill:none;stroke:var(--signal);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:22 var(--len);stroke-dashoffset:22;opacity:0;
+  filter:drop-shadow(0 0 5px var(--signal));animation:run var(--t) linear infinite;animation-delay:var(--pd)}
+.via{fill:var(--mask);stroke:var(--gold);stroke-width:2;opacity:0;animation:pop .5s ease forwards;animation-delay:var(--d)}
+.chip{fill:#04170f;stroke:var(--gold);stroke-width:2.5;opacity:0;animation:pop .8s ease forwards .2s}
+.chip-glow{fill:none;stroke:var(--signal);stroke-width:1.5;animation:glow 3.2s ease-in-out infinite 2.4s;opacity:0}
+.chip-label{fill:var(--silk);font:700 15px var(--head);letter-spacing:.06em;opacity:0;animation:pop .8s ease forwards 1.6s}
+.chip-sub{fill:var(--muted);font:500 11px var(--body);opacity:0;animation:pop .8s ease forwards 1.9s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes run{0%{stroke-dashoffset:22;opacity:0}6%{opacity:1}94%{opacity:1}100%{stroke-dashoffset:calc(var(--len) * -1);opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes glow{0%,100%{opacity:0}50%{opacity:.9}}
+.chip,.chip-label,.chip-sub,.via{transform-box:fill-box;transform-origin:center}
+
+.hero-copy{position:relative;z-index:2;max-width:760px;pointer-events:none}
+.hero-copy>*{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-copy h1{font:800 clamp(2.6rem,7.5vw,5.6rem)/.98 var(--head);letter-spacing:-.035em;animation-delay:2.3s;
+  text-shadow:0 0 40px var(--mask),0 0 18px var(--mask)}
+.hero-copy .lead{margin:22px auto 0;max-width:560px;color:var(--silk);animation-delay:2.55s;text-shadow:0 0 18px var(--mask),0 0 10px var(--mask)}
+.tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px;animation-delay:2.8s}
+.tags span{padding:6px 14px;border:1px solid var(--copper);border-radius:99px;background:#062a22cc;color:var(--gold);font-size:.9rem}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.scroll{position:absolute;bottom:26px;left:50%;width:22px;height:36px;border:2px solid var(--muted);border-radius:12px;opacity:0;animation:rise .8s forwards 3.4s}
+.scroll::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--signal);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(12px)}}
+
+/* ---------- CONTENT ---------- */
+main{max-width:1020px;margin:0 auto;padding:0 24px}
+section{padding:110px 0 20px}
+h2{font:800 clamp(1.9rem,4vw,2.8rem)/1.1 var(--head);letter-spacing:-.025em;margin-bottom:22px}
+.about p{max-width:640px;font-size:1.15rem;color:var(--silk)}
+.about p+p{margin-top:16px;color:var(--muted)}
+
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border:1px solid #d08a3c66;border-radius:6px;overflow:hidden;margin-top:30px}
+.spec{position:relative;padding:28px 26px 30px;border-right:1px solid #d08a3c40;border-bottom:1px solid #d08a3c40;margin:-1px -1px 0 0;transition:background .35s}
+.spec::before{content:"";position:absolute;left:26px;top:20px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--mask),0 0 0 5px var(--copper);transition:background .35s,box-shadow .35s}
+.spec h3{margin-top:22px;font:500 .95rem var(--body);color:var(--muted)}
+.spec p{font:700 1.5rem/1.25 var(--head);margin-top:4px}
+.spec:hover{background:var(--mask-2)}
+.spec:hover::before{background:var(--signal);box-shadow:0 0 0 4px var(--mask),0 0 0 5px var(--signal),0 0 18px var(--signal)}
+
+.docs{display:grid;gap:12px;margin-top:28px}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border:1px solid #d08a3c55;border-radius:6px;background:linear-gradient(90deg,#0a3a3066,transparent);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.doc:hover{transform:translateX(8px);border-color:var(--gold)}
+.doc b{font:700 1.15rem var(--head)}
+.doc em{font-style:normal;font-size:.85rem;padding:4px 12px;border-radius:99px;background:#d08a3c26;color:var(--gold);white-space:nowrap}
+
+.timeline{position:relative;margin-top:34px;padding-left:38px}
+.timeline::before,.timeline .fill{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:#d08a3c4d}
+.timeline .fill{background:linear-gradient(var(--signal),var(--gold));height:0;bottom:auto;box-shadow:0 0 12px var(--signal);transition:height 1.6s cubic-bezier(.5,0,.2,1)}
+.timeline.on .fill{height:calc(var(--p) * 1%)}
+.step{position:relative;padding-bottom:34px}
+.step::before{content:"";position:absolute;left:-35px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--mask);border:2px solid var(--copper)}
+.step.live::before{border-color:var(--signal);background:var(--signal);animation:beat 1.8s infinite}
+.step b{font:700 1.2rem var(--head);display:block}
+.step span{color:var(--muted)}
+@keyframes beat{0%{box-shadow:0 0 0 0 #5ff0d099}70%,100%{box-shadow:0 0 0 14px #5ff0d000}}
+
+footer{margin-top:110px;padding:40px 24px;text-align:center;color:var(--muted);border-top:1px solid #d08a3c40;font-size:.95rem}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:640px){.doc{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
+  .pulse{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="board" id="board" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="hero-copy">
+    <h1>Ti60 FPGA Development Board</h1>
+    <p class="lead">A custom platform around the Efinix Titanium Ti60F256C4, built for research and embedded digital systems.</p>
+    <div class="tags"><span>Revision 1.0</span><span>RISC-V</span><span>Hardware acceleration</span><span>Embedded systems</span></div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="about reveal">
+    <h2>About the project</h2>
+    <p>A development board based on the Efinix Titanium Ti60F256C4 FPGA, designed for research and implementation of embedded digital systems.</p>
+    <p>An STM32G431 microcontroller sits beside the FPGA, and the whole board runs from a single USB-C port.</p>
+  </section>
+
+  <section class="reveal">
+    <h2>Hardware specifications</h2>
+    <div class="specs">
+      <div class="spec"><h3>FPGA</h3><p>Ti60F256C4</p></div>
+      <div class="spec"><h3>Microcontroller</h3><p>STM32G431</p></div>
+      <div class="spec"><h3>Input power</h3><p>USB-C, 5 V</p></div>
+      <div class="spec"><h3>Interfaces</h3><p>SPI, UART, JTAG</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Documentation</h2>
+    <div class="docs">
+      <div class="doc"><b>PCB schematic</b><em>Coming soon</em></div>
+      <div class="doc"><b>Board user manual</b><em>Coming soon</em></div>
+      <div class="doc"><b>Pin mapping</b><em>Coming soon</em></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Development status</h2>
+    <div class="timeline" id="timeline" style="--p:62">
+      <div class="fill"></div>
+      <div class="step"><b>Hardware design</b><span>In progress</span></div>
+      <div class="step live"><b>Verification</b><span>In progress</span></div>
+      <div class="step"><b>Documentation release</b><span>Coming soon</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>Ti60 FPGA Development Board &middot; Revision 1.0</footer>
+
+<script>
+/* Build the PCB hero: traces draw in from the board edges to the FPGA, then signal pulses travel inward. */
+(function(){
+  const svg=document.getElementById('board'),NS='http://www.w3.org/2000/svg';
+  const W=1000,H=640,cx=500,cy=320,half=84,pins=8,gap=(half*2-24)/(pins-1);
+  const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+
+  const chip=mk('rect',{class:'chip',x:cx-half,y:cy-half,width:half*2,height:half*2,rx:6});
+  mk('rect',{class:'chip-glow',x:cx-half-8,y:cy-half-8,width:half*2+16,height:half*2+16,rx:10});
+  const t=mk('text',{class:'chip-label',x:cx,y:cy+2,'text-anchor':'middle'});t.textContent='Ti60F256C4';
+  const s=mk('text',{class:'chip-sub',x:cx,y:cy+22,'text-anchor':'middle'});s.textContent='Efinix Titanium';
+
+  // side: 0 left, 1 right, 2 top, 3 bottom
+  for(let side=0;side<4;side++){
+    for(let i=0;i<pins;i++){
+      const o=-half+12+i*gap, mid=i-(pins-1)/2, dir=mid<0?-1:1;
+      let x0,y0,dx=0,dy=0;
+      if(side===0){x0=cx-half;y0=cy+o;dx=-1}
+      if(side===1){x0=cx+half;y0=cy+o;dx=1}
+      if(side===2){x0=cx+o;y0=cy-half;dy=-1}
+      if(side===3){x0=cx+o;y0=cy+half;dy=1}
+      const run1=40+Math.abs(mid)*14, jog=60+((i*37+side*19)%5)*22, bend=Math.abs(mid)*7+18;
+      let pts;
+      if(dx){ // horizontal escape, 45° jog, horizontal to edge
+        const xA=x0+dx*run1, yA=y0, xB=xA+dx*bend, yB=yA+dir*bend*1.4, xEnd=dx<0?-10:W+10;
+        pts=[[x0,y0],[xA,yA],[xB,yB],[xB+dx*jog,yB],[xEnd,yB+dir*((i%3)*10)]];
+      }else{
+        const yA=y0+dy*run1, xA=x0, yB=yA+dy*bend, xB=xA+dir*bend*1.4, yEnd=dy<0?-10:H+10;
+        pts=[[x0,y0],[xA,yA],[xB,yB],[xB,yB+dy*jog],[xB+dir*((i%3)*10),yEnd]];
+      }
+      const d='M'+pts.map(p=>p.join(' ')).join(' L');
+      let len=0;for(let k=1;k<pts.length;k++)len+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);
+      len=Math.ceil(len);
+      const delay=(0.25+((i*7+side*3)%8)*0.1).toFixed(2)+'s';
+      mk('path',{class:'trace',d,style:`--len:${len};--d:${delay}`});
+      // via at the far end of the jog
+      const v=pts[3];mk('circle',{class:'via',cx:v[0],cy:v[1],r:4.5,style:`--d:${(parseFloat(delay)+1.5).toFixed(2)}s`});
+      // inbound pulse (path reversed so signal flows edge -> chip)
+      if((i+side)%2===0){
+        const rev='M'+pts.slice().reverse().map(p=>p.join(' ')).join(' L');
+        mk('path',{class:'pulse',d:rev,style:`--len:${len};--t:${(3.2+((i*13+side*5)%7)*0.45).toFixed(2)}s;--pd:${(2.6+((i*11+side*7)%9)*0.55).toFixed(2)}s`});
+      }
+    }
+  }
+})();
+
+/* Scroll reveal + timeline fill */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const tl=document.getElementById('timeline');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){tl.classList.add('on');o.disconnect()}}),{threshold:.5}).observe(tl);
+</script>
+</body>
+</html>
