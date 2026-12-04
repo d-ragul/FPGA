@@ -7,91 +7,78 @@
 <meta name="description" content="A fabricated 6-layer development board around the Efinix Titanium Ti60F256C4 FPGA, designed by Ragul D and Athul Ranjith.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--mask:#062a22;--mask-2:#0a3a30;--silk:#eef3e4;--muted:#9fb8ac;--copper:#d08a3c;--gold:#f2c46d;--signal:#5ff0d0;
---head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Instrument Sans","Segoe UI",system-ui,sans-serif}
+:root{--mask:#050607;--mask-2:#0d1014;--silk:#f2f4f5;--muted:#8d949b;--ti:#c9ced3;--copper:#c98f4a;--gold:#e6c28b;--signal:#6cb7ff;--pcb:#0b3a2e;--line:rgba(255,255,255,.14);
+--head:"Inter Tight","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{background:var(--mask);color:var(--silk);font:400 17px/1.65 var(--body);overflow-x:hidden}
 :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
-h2{font:800 clamp(1.9rem,4vw,2.9rem)/1.15 var(--head);letter-spacing:-.025em;margin-bottom:14px;overflow:hidden}
+h2{font:800 clamp(1.9rem,4vw,2.9rem)/1.15 var(--head);letter-spacing:-.03em;margin-bottom:14px;overflow:hidden}
 h2>span{display:block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 h2.in>span{transform:none}
 .sub{color:var(--muted);max-width:640px}
 main{max-width:1060px;margin:0 auto;padding:0 24px}
 section{padding:110px 0 10px}
-#prog{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,var(--copper),var(--signal));box-shadow:0 0 12px var(--signal)}
+#prog{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,#8d949b,var(--signal));box-shadow:0 0 12px var(--signal)}
 
-/* HERO */
-.hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;padding:90px 22px 80px;background:radial-gradient(ellipse at 50% 45%,var(--mask-2),var(--mask) 70%);overflow:hidden}
-.hero svg{position:absolute;inset:-3%;width:106%;height:106%;transition:transform .25s ease-out}
-.trace{fill:none;stroke:var(--copper);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.75;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.8s cubic-bezier(.6,.05,.2,1) forwards;animation-delay:var(--d)}
-.pulse{fill:none;stroke:var(--signal);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:22 var(--len);stroke-dashoffset:22;opacity:0;filter:drop-shadow(0 0 5px var(--signal));animation:run var(--t) linear infinite;animation-delay:var(--pd)}
-.chip{fill:#04170f;stroke:var(--gold);stroke-width:2.5;opacity:0;animation:pop .8s forwards .2s}
-.glow{fill:none;stroke:var(--signal);stroke-width:1.5;opacity:0;animation:glow 3.2s ease-in-out infinite 2.4s}
-.ct{fill:var(--silk);font:700 15px var(--head);opacity:0;animation:pop .8s forwards 1.6s}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes run{0%{stroke-dashoffset:22;opacity:0}6%,94%{opacity:1}100%{stroke-dashoffset:calc(var(--len) * -1);opacity:0}}
-@keyframes pop{to{opacity:1}}
-@keyframes glow{0%,100%{opacity:0}50%{opacity:.9}}
-.hero-copy{position:relative;z-index:2;max-width:820px;pointer-events:none}
-.hero-copy>*{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.badge{display:inline-flex;gap:10px;align-items:center;padding:7px 16px;border:1px solid var(--signal);border-radius:99px;background:#062a22dd;color:var(--signal);font-weight:500;animation-delay:2.1s}
-.badge i{width:9px;height:9px;border-radius:50%;background:var(--signal);animation:beat 1.8s infinite}
-.hero-copy>h1{opacity:1;animation:none;font:800 clamp(2.6rem,7.5vw,5.6rem)/1 var(--head);letter-spacing:-.035em;margin-top:22px;perspective:600px;text-shadow:0 0 40px var(--mask),0 0 18px var(--mask)}
-.w{display:inline-block;opacity:0;transform:translateY(46px) rotateX(-70deg);animation:wd .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(2.3s + var(--k) * .16s);margin:0 .12em}
-@keyframes wd{to{opacity:1;transform:none}}
-.lead{margin:22px auto 0;max-width:620px;animation-delay:3s;text-shadow:0 0 18px var(--mask),0 0 10px var(--mask)}
-.by{margin-top:26px;animation-delay:3.2s;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.by span{padding:8px 20px;border:1px solid var(--gold);border-radius:6px;background:#062a22dd;font:700 1.05rem var(--head);color:var(--gold)}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes beat{0%{box-shadow:0 0 0 0 #5ff0d099}70%,100%{box-shadow:0 0 0 14px #5ff0d000}}
-
-/* TICKER, MANIFESTO */
-.tick{overflow:hidden;border-block:1px solid #d08a3c55;padding:13px 0;background:color-mix(in srgb,var(--mask) 50%,#000)}
-.tick div{display:flex;gap:44px;width:max-content;animation:mq 34s linear infinite;color:var(--gold);font:700 1.05rem var(--head);white-space:nowrap}
-@keyframes mq{to{transform:translateX(-50%)}}
-.mani{padding:150px 0 130px}
-.mani p{font:800 clamp(1.8rem,4.8vw,3.7rem)/1.14 var(--head);letter-spacing:-.025em}
-.mani .m{opacity:.13}
-
-/* CHIP-TO-BOARD SCENE */
-.fuse{height:520vh;position:relative;padding:0}
-.fstage,.stage{position:sticky;top:0;height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:74px 0 26px}
-.fsc,.scene{perspective:1400px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:0;overflow:hidden;position:relative}
-.pcb{position:relative;width:560px;height:360px;transform-style:preserve-3d;border:2px solid #d08a3c99;border-radius:8px;background:repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#ffffff0a 0 1px,transparent 1px 24px),var(--mask-2)}
-.pcb svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:6px}
-.st{fill:none;stroke:var(--signal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);filter:drop-shadow(0 0 4px var(--signal))}
-.pcb .pulse{animation-play-state:paused;stroke:#fff}
+/* ===== TITANIUM HERO + CHIP-TO-BOARD (one pinned scene) ===== */
+.ti{height:1000vh;position:relative}
+.tstage{position:sticky;top:0;height:100vh;overflow:hidden}
+.spot{position:absolute;inset:0;background:radial-gradient(ellipse 62% 46% at 50% 50%,rgba(170,180,190,.11),transparent 72%)}
+#grain{position:absolute;inset:0;width:100%;height:100%}
+.tlabel,.tnote{position:absolute;z-index:3;visibility:hidden;opacity:0}
+.rdy .tlabel,.rdy .tnote{visibility:visible}
+.tlabel{display:flex;gap:10px;align-items:center;color:#d3d7db;font:600 clamp(1.1rem,2.2vw,1.7rem) var(--head);letter-spacing:-.01em;white-space:nowrap}
+.tnote{left:0;right:0;text-align:center;color:var(--muted);font:500 clamp(.72rem,1.3vw,.95rem) var(--body);letter-spacing:.16em;text-transform:uppercase;padding:0 16px}
+.tby{position:absolute;left:0;right:0;bottom:11%;z-index:3;text-align:center;color:var(--muted);font:500 .9rem var(--body);letter-spacing:.14em;text-transform:uppercase}
+.tby b{color:var(--ti);font:700 1rem var(--head);letter-spacing:.04em;margin:0 10px}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:grid;justify-items:center;gap:8px;color:var(--muted);font:500 .72rem var(--body);letter-spacing:.22em;text-transform:uppercase}
+.cue i{display:block;width:1px;height:34px;background:linear-gradient(var(--ti),transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.hd2{position:absolute;top:72px;left:0;right:0;text-align:center;z-index:3;opacity:0}
+.hd2 h2{margin:0}
+.fsc{position:absolute;left:0;right:0;top:110px;bottom:110px;perspective:1400px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;overflow:hidden}
+.pcb{position:relative;width:560px;height:360px;transform-style:preserve-3d}
+.bd{position:absolute;inset:0;opacity:0;border:2px solid rgba(230,194,139,.65);border-radius:8px;background:repeating-linear-gradient(0deg,#ffffff0b 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#ffffff0b 0 1px,transparent 1px 24px),var(--pcb);box-shadow:0 0 60px rgba(0,0,0,.6)}
+.bd svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:6px}
+.st{fill:none;stroke:#e9c07a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);filter:drop-shadow(0 0 4px #e9c07a)}
+.pulse{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:22 var(--len);stroke-dashoffset:22;opacity:0;filter:drop-shadow(0 0 5px var(--signal));animation:run var(--t) linear infinite;animation-delay:var(--pd);animation-play-state:paused}
 .pcb.on .pulse{animation-play-state:running}
+@keyframes run{0%{stroke-dashoffset:22;opacity:0}6%,94%{opacity:1}100%{stroke-dashoffset:calc(var(--len) * -1);opacity:0}}
 .sq{position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px 0 0 -80px}
 .fpad{background:radial-gradient(circle,var(--copper) 0 32%,transparent 36%) 0 0/6.25% 6.25%;border-radius:4px}
 .sh{background:#000;filter:blur(20px);opacity:0}
-.chip3d{transform-style:preserve-3d}
+.chip3d{transform-style:preserve-3d;will-change:transform}
 .face{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden}
-.ftop{background:linear-gradient(135deg,#2e3d3a,#0f1f1c);border:2px solid #52665f;transform:translateZ(7px);display:grid;place-content:center;text-align:center;font:700 .8rem var(--head);color:#9fb8ac}
-.ftop b{font:800 1.25rem var(--head);color:var(--silk);display:block}
-.ftop::after{content:"";position:absolute;left:9px;top:9px;width:9px;height:9px;border-radius:50%;background:#9fb8ac66}
-.fbot{background:#2b3033;border:2px solid #4a5357;transform:rotateX(180deg) translateZ(7px)}
+.ftop{background:linear-gradient(135deg,#454c52,#171b1e 70%);border:2px solid #8a9299;transform:translateZ(7px);display:grid;place-content:center;text-align:center;font:700 .8rem var(--head);color:#aab1b7}
+.ftop b{font:800 1.2rem var(--head);color:var(--silk);display:block}
+.ftop::after{content:"";position:absolute;left:9px;top:9px;width:9px;height:9px;border-radius:50%;background:#aab1b777}
+.fbot{background:#2b3033;border:2px solid #5b656b;transform:rotateX(180deg) translateZ(7px)}
 .balls{position:absolute;inset:8px;background:radial-gradient(circle at 38% 34%,#fff 0 12%,#c9d3d9 28%,#79848b 44%,transparent 48%) 0 0/6.25% 6.25%}
 .balls.hot{background:radial-gradient(circle at 38% 34%,#fff6c8 0 12%,var(--gold) 28%,#d0602a 44%,transparent 48%) 0 0/6.25% 6.25%;opacity:0}
+/* chip edges, so the chip can be seen edge-on like a slab */
+.sd{position:absolute;backface-visibility:hidden}
+.sf{left:0;top:70px;width:160px;height:20px;transform:rotateX(-90deg) translateZ(80px) translateY(3px);
+ background:radial-gradient(circle at 50% 50%,#c4cbd0 0 30%,#6d757b 42%,transparent 50%) 0 100%/6.25% 30% repeat-x,linear-gradient(180deg,#f3f6f8 0,#a3abb1 10%,#676e74 45%,#2a2e32 100%) 0 0/100% 70% no-repeat}
+.sf::after{content:"";position:absolute;left:0;right:0;top:0;bottom:30%;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.65) 50%,transparent 58%) var(--gp,130%) 0/260% 100%}
+.sb{left:0;top:73px;width:160px;height:14px;transform:rotateX(90deg) translateZ(80px);background:linear-gradient(180deg,#8b939a,#2a2e32)}
+.sl{left:73px;top:0;width:14px;height:160px;transform:rotateY(-90deg) translateZ(80px);background:linear-gradient(90deg,#8b939a,#2a2e32)}
+.sr{left:73px;top:0;width:14px;height:160px;transform:rotateY(90deg) translateZ(80px);background:linear-gradient(90deg,#2a2e32,#8b939a)}
 .ring{position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px 0 0 -80px;border:2px solid var(--signal);border-radius:50%;opacity:0}
 .pcb.on .ring{animation:rg 2.8s ease-out infinite}
 .pcb.on .ring+.ring{animation-delay:.9s}.pcb.on .ring+.ring+.ring{animation-delay:1.8s}
 @keyframes rg{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.2);opacity:0}}
 .led{position:absolute;bottom:12px;display:flex;gap:8px;align-items:center;font:700 .85rem var(--head);color:var(--muted)}
-.led i{width:12px;height:12px;border-radius:50%;background:#14312a;border:1px solid #d08a3c88;transition:.4s}
+.led i{width:12px;height:12px;border-radius:50%;background:#14231f;border:1px solid #e6c28b88;transition:.4s}
 .led.on{color:var(--silk)}
 .led.on i{background:var(--signal);box-shadow:0 0 14px var(--signal);border-color:var(--signal)}
-.caps{position:relative;height:84px;text-align:center}
+.caps{position:absolute;left:0;right:0;bottom:22px;height:84px;text-align:center;z-index:3}
 .cp{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:.55s;padding:0 24px}
 .cp.on{opacity:1;transform:none}
-.cp b{display:block;font:800 clamp(1.3rem,3vw,1.9rem) var(--head)}
+.cp b{display:block;font:800 clamp(1.3rem,3vw,1.9rem) var(--head);letter-spacing:-.02em}
 .cp span{color:var(--muted)}
-.hd{padding:0 24px;max-width:1060px;margin:0 auto;width:100%;position:relative;z-index:3;background:var(--mask)}
-
-/* POWER ON FINALE */
 .pw{position:absolute;z-index:4;left:4%;top:2%;font:800 clamp(2.4rem,7.5vw,5.8rem)/1 var(--head);letter-spacing:.07em;color:#fff;text-shadow:0 0 10px var(--signal),0 0 34px var(--signal),0 0 70px var(--signal);pointer-events:none}
 .pw span{display:inline-block;opacity:0}
 .live .pw span{animation:neon 1s forwards;animation-delay:calc(var(--k) * .09s)}
@@ -101,45 +88,81 @@ section{padding:110px 0 10px}
 .fl{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 38% 52%,#ffffffcc,var(--signal) 18%,transparent 55%);opacity:0}
 .live .fl{animation:fl 1.2s ease-out}
 @keyframes fl{0%{opacity:.9}100%{opacity:0}}
-.gp{position:absolute;z-index:4;right:3%;bottom:5%;width:min(380px,44%);padding:14px 16px 12px;border:1px solid color-mix(in srgb,var(--signal) 55%,transparent);border-radius:8px;background:color-mix(in srgb,var(--mask) 90%,#000);opacity:0;transform:translateX(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 40px color-mix(in srgb,var(--signal) 20%,transparent)}
+.gp{position:absolute;z-index:4;right:3%;bottom:5%;width:min(380px,44%);padding:14px 16px 12px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(5,6,7,.88);opacity:0;transform:translateX(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 40px rgba(108,183,255,.15)}
 .live .gp{opacity:1;transform:none}
 .gt{font:700 1rem var(--head);margin-bottom:4px}.gt small{font:400 .78rem var(--body);color:var(--muted);margin-left:8px}
 .gp svg{width:100%;display:block;overflow:visible}
 .gc{fill:none;stroke-width:2.6;stroke-linejoin:round;filter:drop-shadow(0 0 5px currentColor)}
 .gl{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.gl div{display:flex;gap:6px;align-items:center}.gl i{width:10px;height:10px;border-radius:50%}.gl b{color:var(--silk);font-variant-numeric:tabular-nums}
 @media (max-width:900px){.gp{right:auto;left:50%;margin-left:-46%;width:92%;bottom:2%}.pw{left:50%;transform:translateX(-50%);white-space:nowrap}}
+
+/* TICKER, MANIFESTO */
+.tick{overflow:hidden;border-block:1px solid var(--line);padding:13px 0;background:#020303}
+.tick div{display:flex;gap:44px;width:max-content;animation:mq 34s linear infinite;color:var(--ti);font:700 1.05rem var(--head);white-space:nowrap;letter-spacing:.04em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mani{padding:150px 0 130px}
+.mani p{font:800 clamp(1.8rem,4.8vw,3.7rem)/1.14 var(--head);letter-spacing:-.03em}
+.mani .m{opacity:.13}
+
 /* STATS, FEATURES */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:1px solid #d08a3c66;border-radius:6px;margin-top:90px}
-.stat{padding:26px;border-right:1px solid #d08a3c40}
-.stat b{font:800 3rem/1 var(--head);color:var(--gold)}
-.stat b small{font-size:1.2rem;margin-left:4px;color:var(--silk)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:1px solid var(--line);border-radius:6px;margin-top:20px}
+.stat{padding:26px;border-right:1px solid var(--line)}
+.stat b{font:800 3rem/1 var(--head);color:var(--silk)}
+.stat b small{font-size:1.2rem;margin-left:4px;color:var(--gold)}
 .stat span{display:block;color:var(--muted);margin-top:6px;font-size:.95rem}
-.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:32px;border:1px solid #d08a3c66;border-radius:6px;overflow:hidden}
-.blk{position:relative;padding:26px 24px;border-right:1px solid #d08a3c40;border-bottom:1px solid #d08a3c40;margin:-1px -1px 0 0;overflow:hidden;opacity:0;transform:translateY(34px) scale(.97);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k) * .06s)}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:32px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.blk{position:relative;padding:26px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:-1px -1px 0 0;overflow:hidden;opacity:0;transform:translateY(34px) scale(.97);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k) * .06s)}
 .in .blk{opacity:1;transform:none}
-.blk::before{content:"";position:absolute;right:20px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--mask),0 0 0 5px var(--copper)}
-.blk::after{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),#5ff0d026,transparent);opacity:0;transition:opacity .3s}
+.blk::before{content:"";position:absolute;right:20px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--mask),0 0 0 5px rgba(230,194,139,.5)}
+.blk::after{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(108,183,255,.16),transparent);opacity:0;transition:opacity .3s}
 .blk:hover::after{opacity:1}
 .blk h3{font:700 1.1rem var(--head);position:relative}
 .blk p{color:var(--muted);font-size:.95rem;margin-top:4px;position:relative}
 
+/* POWER TREE */
+.ptree{width:100%;height:auto;margin-top:34px;display:block;overflow:visible}
+.ptree .g{opacity:0;transition:opacity .8s;transition-delay:calc(var(--k) * .14s)}
+.in .ptree .g{opacity:1}
+.nd{fill:#0d1014;stroke:rgba(255,255,255,.24);stroke-width:1.5}
+.nd.hot{stroke:var(--signal);fill:#0a1620}
+.nt{fill:#f2f4f5;font:700 15px var(--head);text-anchor:middle}
+.ns{fill:#8d949b;font:500 12px var(--body);text-anchor:middle}
+.rl{font:700 12px var(--head);text-anchor:middle}
+.base{fill:none;stroke-width:1.5;opacity:.25}
+.flow{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:6 12;animation:flow 1.1s linear infinite}
+.flow.slow{animation-duration:2.2s;opacity:.8}
+@keyframes flow{to{stroke-dashoffset:-36}}
+
+/* BOOT SEQUENCE */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:38px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:linear-gradient(90deg,var(--signal),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform 2.6s cubic-bezier(.3,.7,.2,1) .3s;opacity:.7}
+.in .steps::before{transform:scaleX(1)}
+.steps li{position:relative;padding-top:54px;opacity:0;transform:translateY(24px);transition:.8s;transition-delay:calc(.4s + var(--k) * .45s)}
+.in .steps li{opacity:1;transform:none}
+.steps i{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 .85rem var(--head);font-style:normal;background:var(--mask);border:2px solid var(--signal);color:var(--signal)}
+.steps b{display:block;font:700 1.05rem var(--head)}
+.steps span{color:var(--muted);font-size:.93rem;display:block;margin-top:2px}
+
 /* LAYER STACK */
 .stack-wrap{height:300vh;position:relative;padding:0}
+.stage{position:sticky;top:0;height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:74px 0 26px}
+.scene{perspective:1400px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:0;overflow:hidden;position:relative}
+.hd{padding:0 24px;max-width:1060px;margin:0 auto;width:100%;position:relative;z-index:3;background:var(--mask)}
 .stack{position:relative;width:520px;height:320px;transform-style:preserve-3d}
 .slab{position:absolute;inset:0;border:2px solid var(--c);border-radius:6px;cursor:pointer;overflow:hidden;
- background:repeating-linear-gradient(90deg,transparent 0 17px,color-mix(in srgb,var(--c) 45%,transparent) 17px 19px),repeating-linear-gradient(0deg,transparent 0 26px,color-mix(in srgb,var(--c) 30%,transparent) 26px 28px),color-mix(in srgb,var(--c) 16%,#04170f);
+ background:repeating-linear-gradient(90deg,transparent 0 17px,color-mix(in srgb,var(--c) 45%,transparent) 17px 19px),repeating-linear-gradient(0deg,transparent 0 26px,color-mix(in srgb,var(--c) 30%,transparent) 26px 28px),color-mix(in srgb,var(--c) 16%,#050607);
  transform:translateZ(calc((2.5 - var(--i)) * var(--gap) * 1px));transition:opacity .45s,box-shadow .45s,filter .45s}
-.slab.plane{background:color-mix(in srgb,var(--c) 26%,#04170f)}
+.slab.plane{background:color-mix(in srgb,var(--c) 26%,#050607)}
 .slab::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,color-mix(in srgb,var(--c) 70%,#fff) 50%,transparent 60%);background-size:260% 100%;animation:sweep 5.4s linear infinite;animation-delay:calc(var(--i) * .55s);opacity:.5}
 .slab em{position:absolute;left:12px;bottom:8px;font:700 1rem var(--head);font-style:normal;color:var(--c);filter:brightness(1.4)}
-.fp{position:absolute;left:50%;top:50%;width:26%;height:36%;transform:translate(-50%,-50%);border:2px solid #fff8;border-radius:4px;background:radial-gradient(circle,#fff9 1.5px,transparent 2px) 0 0/10px 10px,#04170fcc;animation:fp 2.6s ease-in-out infinite}
+.fp{position:absolute;left:50%;top:50%;width:26%;height:36%;transform:translate(-50%,-50%);border:2px solid #fff8;border-radius:4px;background:radial-gradient(circle,#fff9 1.5px,transparent 2px) 0 0/10px 10px,#050607cc;animation:fp 2.6s ease-in-out infinite}
 @keyframes sweep{0%{background-position:130% 0}100%{background-position:-130% 0}}
 @keyframes fp{50%{box-shadow:0 0 26px var(--c)}}
 .stack.sel .slab{opacity:.14}
 .stack .slab.on{opacity:1;box-shadow:0 0 50px var(--c);filter:brightness(1.25)}
 .low{position:relative;z-index:3;background:var(--mask);padding:6px 24px 0}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.tab{display:flex;gap:9px;align-items:center;padding:8px 14px;border:1px solid #ffffff1f;border-radius:6px;background:#04170f;color:var(--silk);font:500 .92rem var(--body);cursor:pointer;transition:background .3s,border-color .3s}
+.tab{display:flex;gap:9px;align-items:center;padding:8px 14px;border:1px solid #ffffff1f;border-radius:6px;background:#050607;color:var(--silk);font:500 .92rem var(--body);cursor:pointer;transition:background .3s,border-color .3s}
 .tab i{width:14px;height:14px;background:var(--c);border-radius:2px}
 .tab:hover,.tab.on{background:var(--mask-2);border-color:var(--c)}
 .info{min-height:72px;text-align:center;margin:10px auto 0;color:var(--muted);max-width:640px}
@@ -147,17 +170,17 @@ section{padding:110px 0 10px}
 
 /* ENGINES */
 .eng{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:32px}
-.en{padding:24px;border:1px solid #d08a3c66;border-radius:6px;background:linear-gradient(180deg,color-mix(in srgb,var(--mask-2) 40%,transparent),transparent);transition:border-color .3s,transform .3s}
+.en{padding:24px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent);transition:border-color .3s,transform .3s}
 .en:hover{border-color:var(--signal);transform:translateY(-6px)}
 .en h3{font:700 1.15rem var(--head)}
 .en p{color:var(--muted);font-size:.93rem;margin-top:2px}
 .eq{display:flex;gap:4px;align-items:flex-end;height:54px;margin-top:18px}
-.eq i{flex:1;background:linear-gradient(var(--signal),var(--copper));border-radius:2px;height:100%;transform-origin:bottom;animation:eq 1.3s ease-in-out infinite;animation-delay:calc(var(--k) * -.17s)}
+.eq i{flex:1;background:linear-gradient(var(--signal),#8d949b);border-radius:2px;height:100%;transform-origin:bottom;animation:eq 1.3s ease-in-out infinite;animation-delay:calc(var(--k) * -.17s)}
 @keyframes eq{0%,100%{transform:scaleY(.15)}50%{transform:scaleY(1)}}
 
 /* MAKERS */
 .mk{padding:130px 0 0}
-.who{padding:34px 0;border-top:1px solid #d08a3c55;position:relative}
+.who{padding:34px 0;border-top:1px solid var(--line);position:relative}
 .who::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--signal),var(--gold));transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
 .who.in::before{width:100%}
 .nm{font:800 clamp(3.2rem,11vw,8.4rem)/1.02 var(--head);letter-spacing:-.045em;overflow:hidden;padding-bottom:.05em}
@@ -168,63 +191,77 @@ section{padding:110px 0 10px}
 .pd{color:var(--muted);max-width:640px;margin-top:8px;opacity:0;transform:translateY(14px);transition:.8s .9s}
 .in .role,.in .pt,.in .pd{opacity:1;transform:none}
 .who.r{text-align:right}.who.r .pt,.who.r .pd{margin-left:auto}
-footer{margin-top:110px;padding:44px 24px;text-align:center;color:var(--muted);border-top:1px solid #d08a3c40;font-size:.95rem}
+
+/* BUILT FOR BEYOND */
+.bey{height:380vh;position:relative;margin-top:120px}
+.bst{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;text-align:center;background:#030304}
+#warp{position:absolute;inset:0;width:100%;height:100%}
+.bglow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(108,183,255,.2),transparent 55%);opacity:0}
+.bt{position:relative;z-index:2;font:800 clamp(3.2rem,13vw,11rem)/.98 var(--head);letter-spacing:-.045em;padding:0 20px}
+.bl{display:block}
+.bl.b2{font-size:1.18em}
+.bch{display:inline-block;color:transparent;background:linear-gradient(105deg,#6e757b 0,#e9ecee 35%,#fff 50%,#aeb4b9 65%,#6e757b 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 5s linear infinite;will-change:transform,opacity}
+.bch.sp{width:.26em}
+@keyframes shine{to{background-position:-250% 0}}
+.bsub{position:absolute;left:0;right:0;bottom:20%;z-index:2;color:var(--muted);font:500 clamp(.95rem,1.8vw,1.2rem) var(--body);padding:0 20px;opacity:0}
+.bcred{position:absolute;left:0;right:0;bottom:8%;z-index:2;font:600 .9rem var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:0}
+.bcred b{color:var(--gold);font:700 1.05rem var(--head);letter-spacing:.08em;margin:0 12px}
+
+footer{margin-top:0;padding:44px 24px;text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:.95rem;background:#030304}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-@media (max-width:760px){.stage,.fstage{padding-top:60px}.who.r{text-align:left}.who.r .pt,.who.r .pd{margin-left:0}}
+@media (max-width:760px){.stage{padding-top:60px}.who.r{text-align:left}.who.r .pt,.who.r .pd{margin-left:0}.tby{bottom:14%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}.pulse{display:none}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
 
-<header class="hero" id="hero">
-  <svg id="board" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-  <div class="hero-copy">
-    <div class="badge"><i></i>6-layer board &middot; designed and fabricated</div>
-    <h1 id="title">Ti60F256C4 FPGA Development Board</h1>
-    <p class="lead">A custom development board built around the Efinix Titanium Ti60F256C4 FPGA, with its own power, clocking, configuration, programming and I/O.</p>
-    <div class="by"><span>Ragul D</span><span>Athul Ranjith</span></div>
-  </div>
-</header>
+<!-- TITANIUM HERO: grain text blows away, the chip turns, flips, solders onto the board and powers it -->
+<div class="ti" id="ti">
+  <div class="tstage">
+    <div class="spot"></div>
+    <canvas id="grain" aria-hidden="true"></canvas>
+    <div class="tlabel" id="tlabel"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span>Ti60F256C4</span></div>
+    <div class="tnote" id="tnote">Efinix Titanium FPGA &middot; 256-ball BGA &middot; 6-layer board</div>
+    <div class="tby" id="tby">Designed by <b>Ragul D</b> <b>Athul Ranjith</b></div>
+    <div class="cue" id="cue"><span>Scroll</span><i></i></div>
 
-<div class="tick"><div id="tick"><span>Ti60F256C4</span><span>LM20146</span><span>AP7361C-33</span><span>LD1117S18</span><span>TPS3840</span><span>W25Q16JW</span><span>STM32G431</span><span>CP2102C</span><span>SN74AXC4T774</span><span>6-layer PCB</span></div></div>
-
-<main>
-  <section class="mani"><p id="mani">We built a board from scratch. Six copper layers, one Efinix Titanium FPGA, three power rails and two designers, ready to run RISC-V, I3C and secure communication.</p></section>
-</main>
-
-<!-- CHIP JOINS THE BOARD AND POWERS IT (scroll-driven) -->
-<div class="fuse" id="fuse">
-  <div class="fstage">
-    <div class="hd"><h2>From chip to powered board</h2></div>
+    <div class="hd2" id="hh"><h2>From chip to powered board</h2></div>
     <div class="fsc" id="fsc">
       <div class="fl"></div><div class="pw" id="pw"></div>
       <div class="gp"><div class="gt">Power-up sequence<small>illustrative curve</small></div><svg id="gsv" viewBox="0 0 360 210" aria-label="Rail voltage against time"></svg><div class="gl" id="gl"></div></div>
       <div class="pcb" id="pcb">
-        <svg id="bsvg" viewBox="0 0 560 360" aria-hidden="true"></svg>
-        <div class="sq fpad" id="fpad"></div>
-        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-        <div class="sq sh" id="sh"></div>
+        <div class="bd" id="bd">
+          <svg id="bsvg" viewBox="0 0 560 360" aria-hidden="true"></svg>
+          <div class="sq fpad" id="fpad"></div>
+          <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+          <div class="sq sh" id="sh"></div>
+          <div class="led" style="left:18px" data-t=".84"><i></i>3.3 V</div>
+          <div class="led" style="left:46%" data-t=".88"><i></i>1.8 V</div>
+          <div class="led" style="right:18px" data-t=".93"><i></i>0.95 V core</div>
+        </div>
         <div class="sq chip3d" id="chip">
           <div class="face ftop"><div>Efinix<b>Ti60F256C4</b>Titanium</div></div>
           <div class="face fbot"><div class="balls"></div><div class="balls hot" id="hot"></div></div>
+          <div class="sd sf"></div><div class="sd sb"></div><div class="sd sl"></div><div class="sd sr"></div>
         </div>
-        <div class="led" style="left:18px" data-t=".78"><i></i>3.3 V</div>
-        <div class="led" style="left:46%" data-t=".86"><i></i>1.8 V</div>
-        <div class="led" style="right:18px" data-t=".94"><i></i>0.95 V core</div>
       </div>
     </div>
     <div class="caps">
       <div class="cp"><b>Meet the Ti60F256C4</b><span>256 solder balls in a 16 &times; 16 grid, seen from underneath.</span></div>
-      <div class="cp"><b>Lined up with its footprint</b><span>The chip flips over and lowers onto 256 matching copper pads.</span></div>
+      <div class="cp"><b>Flipped and lined up</b><span>The chip turns over and lowers onto 256 matching copper pads.</span></div>
       <div class="cp"><b>Soldered down</b><span>Every ball melts into its pad and locks the FPGA to the board.</span></div>
       <div class="cp"><b>Power on</b><span>The 3.3 V, 1.8 V and 0.95 V core rails ramp up in turn, and the curves show it live.</span></div>
     </div>
   </div>
 </div>
 
+<div class="tick"><div id="tick"><span>Ti60F256C4</span><span>LM20146</span><span>AP7361C-33</span><span>LD1117S18</span><span>TPS3840</span><span>W25Q16JW</span><span>STM32G431</span><span>CP2102C</span><span>SN74AXC4T774</span><span>6-layer PCB</span></div></div>
+
 <main>
+  <section class="mani"><p id="mani">We built a board from scratch. Six copper layers, one Efinix Titanium FPGA, three power rails and two designers, ready to run RISC-V, I3C and secure communication.</p></section>
+
   <div class="stats reveal">
     <div class="stat"><b data-n="6">0</b><span>PCB layers</span></div>
     <div class="stat"><b data-n="3">0</b><span>regulated rails: 0.95 V, 1.8 V, 3.3 V</span></div>
@@ -249,6 +286,47 @@ footer{margin-top:110px;padding:44px 24px;text-align:center;color:var(--muted);b
       <div class="blk"><h3>Reset circuit</h3><p>CRESET_N with pull-up, capacitor and MOSFET control.</p></div>
       <div class="blk"><h3>6-layer stackup</h3><p>Ground and power layers around an inner signal layer.</p></div>
     </div>
+  </section>
+
+  <section class="reveal" id="pow">
+    <h2>Power tree</h2>
+    <p class="sub">A simplified view of how the 5 V USB-C input becomes the three rails the FPGA needs, and how the supervisor keeps them in order.</p>
+    <svg class="ptree" viewBox="0 0 900 450" role="img" aria-label="Power tree from USB-C 5 V through three regulators to the FPGA">
+      <g class="g" style="--k:0"><rect class="nd" x="20" y="145" width="130" height="80" rx="8"/><text class="nt" x="85" y="182">USB-C</text><text class="ns" x="85" y="202">5 V input</text></g>
+      <g class="g" style="--k:1">
+        <path class="base" d="M150 185H225M225 55V315M225 55H300M225 185H300M225 315H300" stroke="#c9ced3"/>
+        <path class="flow slow" d="M150 185H225M225 55V315M225 55H300M225 185H300M225 315H300" stroke="#c9ced3"/>
+      </g>
+      <g class="g" style="--k:2"><rect class="nd" x="300" y="20" width="130" height="70" rx="8"/><text class="nt" x="365" y="52">LM20146</text><text class="ns" x="365" y="72">buck &middot; 0.95 V</text></g>
+      <g class="g" style="--k:3"><rect class="nd" x="300" y="150" width="130" height="70" rx="8"/><text class="nt" x="365" y="182">LD1117S18</text><text class="ns" x="365" y="202">1.8 V</text></g>
+      <g class="g" style="--k:4"><rect class="nd" x="300" y="280" width="130" height="70" rx="8"/><text class="nt" x="365" y="312">AP7361C-33</text><text class="ns" x="365" y="332">3.3 V</text></g>
+      <g class="g" style="--k:5">
+        <path class="base" d="M430 55H620V150H700" stroke="#ff8a9b"/><path class="flow" d="M430 55H620V150H700" stroke="#ff8a9b"/>
+        <path class="base" d="M430 185H700" stroke="#6cb7ff"/><path class="flow" d="M430 185H700" stroke="#6cb7ff"/>
+        <path class="base" d="M430 315H620V220H700" stroke="#e6c28b"/><path class="flow" d="M430 315H620V220H700" stroke="#e6c28b"/>
+        <text class="rl" x="520" y="46" fill="#ff8a9b">0.95 V</text><text class="rl" x="520" y="176" fill="#6cb7ff">1.8 V</text><text class="rl" x="520" y="306" fill="#e6c28b">3.3 V</text>
+      </g>
+      <g class="g" style="--k:6"><rect class="nd hot" x="700" y="105" width="180" height="160" rx="10"/><text class="nt" x="790" y="178" style="font-size:19px">Ti60F256C4</text><text class="ns" x="790" y="200">core 0.95 V</text><text class="ns" x="790" y="218">I/O 1.8 V and 3.3 V</text></g>
+      <g class="g" style="--k:7">
+        <text class="ns" x="300" y="372" style="text-anchor:start;letter-spacing:.14em">SEQUENCING</text>
+        <rect class="nd" x="300" y="384" width="120" height="48" rx="8"/><text class="nt" x="360" y="413">PGOOD</text>
+        <rect class="nd" x="490" y="384" width="140" height="48" rx="8"/><text class="nt" x="560" y="413">TPS3840</text>
+        <rect class="nd" x="700" y="384" width="170" height="48" rx="8"/><text class="nt" x="785" y="413">MOSFET control</text>
+        <path class="flow" d="M420 408H490M630 408H700" stroke="#6cb7ff"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="reveal" id="boot">
+    <h2>Boot sequence</h2>
+    <p class="sub">What happens between plugging in the cable and the design running.</p>
+    <ol class="steps">
+      <li style="--k:0"><i>01</i><b>5 V arrives</b><span>The USB-C input powers the board.</span></li>
+      <li style="--k:1"><i>02</i><b>Rails ramp</b><span>3.3 V, 1.8 V and the 0.95 V core come up in order under supervision.</span></li>
+      <li style="--k:2"><i>03</i><b>Reset released</b><span>CRESET_N is released once the rails are good.</span></li>
+      <li style="--k:3"><i>04</i><b>Bitstream loads</b><span>The W25Q16JW SPI flash configures the FPGA.</span></li>
+      <li style="--k:4"><i>05</i><b>Design runs</b><span>RISC-V, I3C, AES and TinyML start working in parallel.</span></li>
+    </ol>
   </section>
 </main>
 
@@ -290,14 +368,75 @@ footer{margin-top:110px;padding:44px 24px;text-align:center;color:var(--muted);b
   </section>
 </main>
 
+<!-- FINALE -->
+<div class="bey" id="bey">
+  <div class="bst">
+    <canvas id="warp" aria-hidden="true"></canvas>
+    <div class="bglow" id="bglow"></div>
+    <div class="bt" id="bt" aria-label="Built for Beyond"><span class="bl" data-t="Built for"></span><span class="bl b2" data-t="Beyond."></span></div>
+    <div class="bsub" id="bsub">One chip, six layers, three rails. Ready for whatever comes next.</div>
+    <div class="bcred" id="bcred">Ti60F256C4 <b>Ragul D</b> <b>Athul Ranjith</b></div>
+  </div>
+</div>
+
 <footer>Ti60F256C4 FPGA Development Board &middot; Ragul D and Athul Ranjith</footer>
 
 <script>
-const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t*t*(3-2*t);
-const T=$('title');T.innerHTML=T.textContent.split(' ').map((w,i)=>`<span class="w" style="--k:${i}">${w}</span>`).join(' ');
+const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t*t*(3-2*t),lerp=(a,b,t)=>a+(b-a)*t;
+const S={p:0,pb:0,intro:0,t0:0,textW:600,fs:200,left:0,top:0,bot:0};
 const tk=$('tick');tk.innerHTML+=tk.innerHTML;
 
-/* Trace generator shared by the hero and the board: routes from the chip edge out to the board edge */
+/* ===== Titanium grain text: "Titanium" is sampled into silver grains. Intro: grains blow in from the right.
+   On scroll: grains are carried away to the right by the wind. Edit COLS for the grain colours ===== */
+(function(){
+  const cv=$('grain'),cx=cv.getContext('2d'),COLS=['#5f666b','#7b8288','#979ea4','#b3b9be','#cfd3d7','#eef0f2'];
+  let W=0,H=0,dpr=1,N=0,X,Y,Sz,Ci,Th,Vx,Vy,Ph,Sp=[],B=[],ready=false,cleared=false,px=0,py=0,pa=0,ps=0;
+  function build(){
+    dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    const fs=Math.round(Math.min(W*.2,H*.36,320)),off=document.createElement('canvas');off.width=W;off.height=H;
+    const o=off.getContext('2d');o.font=`700 ${fs}px "Inter Tight","Segoe UI",Helvetica,Arial,sans-serif`;o.textAlign='center';o.textBaseline='alphabetic';
+    const tw=o.measureText('Titanium').width,by=Math.round(H*.5+fs*.34);
+    o.fillStyle='#fff';o.fillText('Titanium',W/2,by);
+    S.textW=tw;S.fs=fs;S.left=(W-tw)/2;S.top=by-fs*.74;S.bot=by;
+    const d=o.getImageData(0,0,W,H).data,step=Math.max(2,Math.round(Math.sqrt(tw*fs*.62/(W<700?6000:16000)))),xs=[],ys=[];
+    for(let y=Math.max(0,Math.floor(S.top-fs*.1));y<Math.min(H,by+fs*.3);y+=step)for(let x=Math.max(0,Math.floor(S.left-4));x<Math.min(W,S.left+tw+4);x+=step){
+      const jx=x+(Math.random()-.5)*step,jy=y+(Math.random()-.5)*step;
+      if(jx<0||jy<0||jx>=W||jy>=H)continue;
+      if(d[((jy|0)*W+(jx|0))*4+3]>140&&Math.random()>.07){xs.push(jx);ys.push(jy)}
+    }
+    N=xs.length;X=Float32Array.from(xs);Y=Float32Array.from(ys);Sz=new Float32Array(N);Ci=new Uint8Array(N);Th=new Float32Array(N);Vx=new Float32Array(N);Vy=new Float32Array(N);Ph=new Float32Array(N);Sp=[];
+    const bl=[[],[],[],[],[],[]];
+    for(let i=0;i<N;i++){
+      Sz[i]=step*(.55+Math.random()*.6);Ci[i]=Math.min(5,Math.floor(Math.pow(Math.random(),.8)*6));bl[Ci[i]].push(i);
+      Th[i]=clamp((X[i]-S.left)/tw*.6+Math.random()*.4);Vx[i]=W*(.35+Math.random()*.95);Vy[i]=-70+Math.random()*110;Ph[i]=Math.random()*6.283;
+      if(i%17===0)Sp.push(i);
+    }
+    B=bl.map(a=>Int32Array.from(a));ready=true;
+    const lab=$('tlabel'),nt=$('tnote');lab.style.left=S.left+'px';lab.style.top=(S.top-fs*.42)+'px';nt.style.top=(S.bot+fs*.34)+'px';
+    $('ti').classList.add('rdy');if(!S.t0)S.t0=performance.now();
+  }
+  function calc(i,E,I){
+    const a=ease(clamp(I*1.8-(1-Th[i])*.8)),e=Math.max(0,E*1.4-Th[i]*.95),ia=1-a,mv=e>0?Math.pow(e,1.5):0;
+    pa=a*(1-clamp(e*2.1));px=X[i]+ia*Vx[i]*.9+mv*Vx[i]*1.3;py=Y[i]+Math.sin(X[i]*.012+Ph[i])*(e*70+ia*50)+mv*Vy[i]+ia*Vy[i]*.3;ps=Sz[i]*(1-e*.6);
+  }
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!ready)return;
+    S.intro=clamp((now-S.t0)/2600);if(S.intro<1)tiScene();
+    if(S.p>.42){if(!cleared){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cleared=true}return}
+    cleared=false;const E=clamp((S.p-.06)/.30),I=S.intro,t=now/1000;
+    cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+    for(let c=0;c<6;c++){cx.fillStyle=COLS[c];const b=B[c];for(let j=0;j<b.length;j++){const i=b[j];calc(i,E,I);if(pa<=.02)continue;cx.globalAlpha=pa;cx.fillRect(px,py,ps,ps)}}
+    cx.fillStyle='#fff';
+    for(let j=0;j<Sp.length;j++){const i=Sp[j];calc(i,E,I);if(pa<=.3)continue;cx.globalAlpha=pa*Math.max(0,Math.sin(t*3+Ph[i]*5))*.9;cx.fillRect(px-.5,py-.5,ps*1.5,ps*1.5)}
+    cx.globalAlpha=1;
+  }
+  Promise.race([document.fonts.load('700 120px "Inter Tight"'),new Promise(r=>setTimeout(r,1800))]).catch(()=>{}).then(()=>{build();requestAnimationFrame(frame)});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,200)});
+})();
+
+/* Trace generator for the board: routes from the chip edge out to the board edge */
 function tr(svg,W,H,cx,cy,half,s,tc){
   const NS='http://www.w3.org/2000/svg',pins=8,gap=(half*2-24)/(pins-1),out=[];
   const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
@@ -313,45 +452,47 @@ function tr(svg,W,H,cx,cy,half,s,tc){
   }
   return out;
 }
-/* Hero */
-(function(){
-  const svg=$('board'),NS='http://www.w3.org/2000/svg',mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
-  mk('rect',{class:'chip',x:416,y:236,width:168,height:168,rx:6});
-  mk('rect',{class:'glow',x:408,y:228,width:184,height:184,rx:10});
-  mk('text',{class:'ct',x:500,y:325,'text-anchor':'middle'}).textContent='Ti60F256C4';
-  tr(svg,1000,640,500,320,84,1,'trace');
-  const hero=$('hero');
-  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;svg.style.transform=`translate(${-x*26}px,${-y*18}px)`});
-})();
 
-/* Board scene: traces for the scroll-driven power-up */
+/* ===== Chip scene timeline (p = scroll progress of the pinned scene) =====
+   .06-.36 grains blow away | .16-.38 chip turns from edge-on to balls-up | .36-.44 board fades in
+   .38-.56 board tilts | .44-.58 chip flips | .58-.74 chip drops | .74-.82 solder | .82-1 power on */
+const ti=$('ti'),chip=$('chip'),pcb=$('pcb'),bd=$('bd'),hot=$('hot'),fpad=$('fpad'),sh=$('sh'),fsc=$('fsc'),cps=[...document.querySelectorAll('.cp')],leds=[...document.querySelectorAll('.led')],lab=$('tlabel'),note=$('tnote'),by=$('tby'),hh=$('hh'),cue=$('cue');
 const BT=tr($('bsvg'),560,360,280,180,80,.33,'st');
-const fz=$('fuse'),chip=$('chip'),pcb=$('pcb'),hot=$('hot'),fpad=$('fpad'),sh=$('sh'),fsc=$('fsc'),cps=[...document.querySelectorAll('.cp')],leds=[...document.querySelectorAll('.led')];
-function fuse(){
-  const r=fz.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));
-  const flip=ease(clamp(p/.25)),drop=ease(clamp((p-.25)/.3)),sol=clamp((p-.55)/.12),pow=clamp((p-.7)/.3),k=Math.min(1,fsc.clientHeight/430,fsc.clientWidth/600);
-  chip.style.transform=`translateZ(${(1-drop)*230+8}px) rotateX(${180*(1-flip)}deg) scale(${1+(1-drop)*.12})`;
-  hot.style.opacity=sol;sh.style.opacity=.55*drop;
-  fpad.style.boxShadow=`0 0 ${sol*50}px ${sol*6}px rgba(242,196,109,${sol*.5})`;
+function tiScene(){
+  const r=ti.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));S.p=p;
+  const W=innerWidth,k=Math.min(1,fsc.clientHeight/430,fsc.clientWidth/600);
+  const q1=ease(clamp((p-.16)/.22)),bo=ease(clamp((p-.36)/.08)),tilt=ease(clamp((p-.38)/.18)),flip=ease(clamp((p-.44)/.14)),drop=ease(clamp((p-.58)/.16)),sol=clamp((p-.74)/.08),pow=clamp((p-.82)/.18);
+  const z=(1-drop)*230+8,target=.62*S.textW;
+  let sH=3;for(let i=0;i<6;i++){const f=1400/(1400-z-80*sH);sH=target/(160*k*f)}
+  const x=(lerp(-.14,.12,ease(clamp(p/.3)))*W*(1-q1)-(1-ease(S.intro))*W*1.2)/k,y=(.05*innerHeight*(1-q1))/k;
+  const a=flip>0?180*(1-flip):90+90*q1,sc=lerp(sH,1.12,q1)-.12*drop;
+  chip.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateX(${a}deg) scale3d(${sc},${sc},${sc})`;
+  chip.style.setProperty('--gp',(130-260*ease(clamp(p/.3)))+'%');
+  chip.querySelector('.sf').style.setProperty('--gp',(130-260*ease(clamp((p+.02)/.3)))+'%');
+  hot.style.opacity=sol;sh.style.opacity=.55*drop;bd.style.opacity=bo;
+  fpad.style.boxShadow=`0 0 ${sol*50}px ${sol*6}px rgba(230,194,139,${sol*.5})`;
   const wide=innerWidth>900;
-  pcb.style.transform=`translate(${wide?-pow*fsc.clientWidth*.2:0}px,${wide?pow*20:-pow*fsc.clientHeight*.22}px) scale(${k*(1-.25*pow)}) rotateX(${58-pow*10}deg) rotateZ(${-32+p*32}deg)`;
+  pcb.style.transform=`translate(${wide?-pow*fsc.clientWidth*.2:0}px,${wide?pow*20:-pow*fsc.clientHeight*.22}px) scale(${k*(1-.25*pow)}) rotateX(${58*tilt-pow*10}deg) rotateZ(${-32*tilt*(1-p)}deg)`;
   BT.forEach((t,i)=>t.style.strokeDashoffset=t.style.getPropertyValue('--len')*(1-clamp(pow*1.5-i/BT.length*.5)));
   pcb.classList.toggle('on',pow>.25);fsc.classList.toggle('live',pow>.08);graph(pow);
   leds.forEach(l=>l.classList.toggle('on',p>+l.dataset.t));
-  const ph=p<.25?0:p<.55?1:p<.7?2:3;cps.forEach((c,i)=>c.classList.toggle('on',i===ph));
+  const ph=p<.40?-1:p<.50?0:p<.74?1:p<.82?2:3;cps.forEach((c,i)=>c.classList.toggle('on',i===ph));
+  const ho=1-clamp((p-.2)/.12),io=clamp((S.intro-.55)/.3);
+  lab.style.opacity=ho*io;note.style.opacity=ho*io;by.style.opacity=(1-clamp((p-.1)/.1))*io;cue.style.opacity=(1-clamp(p/.04))*io;
+  hh.style.opacity=clamp((p-.36)/.08)*(1-clamp((pow-.02)*8));
 }
 
 /* POWER ON text */
 $('pw').innerHTML=[...'POWER ON'].map((c,i)=>`<span style="--k:${i}">${c===' '?'&nbsp;':c}</span>`).join('');
 
 /* Power-up graph. Edit RAILS (name, volts, start time, colour) and UNIT; the curve is illustrative, not measured */
-const UNIT='ms',TMAX=10,VMAX=3.9,RAILS=[{n:'3.3 V',v:3.3,s:.5,c:'#ffd166'},{n:'1.8 V',v:1.8,s:3,c:'#5ff0d0'},{n:'0.95 V core',v:.95,s:5.5,c:'#ff8aa0'}];
+const UNIT='ms',TMAX=10,VMAX=3.9,RAILS=[{n:'3.3 V',v:3.3,s:.5,c:'#e6c28b'},{n:'1.8 V',v:1.8,s:3,c:'#6cb7ff'},{n:'0.95 V core',v:.95,s:5.5,c:'#ff8a9b'}];
 const GH=210,gx=44,gy=12,gw=302,gh=160,px=t=>gx+t/TMAX*gw,py=v=>gy+gh-v/VMAX*gh;
 const vAt=(r,t)=>{const x=t-r.s;return x<=0?0:r.v*(1-Math.exp(-2.4*x)*(Math.cos(3.2*x)+(2.4/3.2)*Math.sin(3.2*x)))};
 let gs='';
-for(let v=0;v<=3;v++)gs+=`<line x1="${gx}" x2="${gx+gw}" y1="${py(v)}" y2="${py(v)}" stroke="#ffffff1c"/><text x="${gx-8}" y="${py(v)+4}" text-anchor="end" fill="#9fb8ac" font-size="11">${v} V</text>`;
-for(let t=0;t<=TMAX;t+=2)gs+=`<line x1="${px(t)}" x2="${px(t)}" y1="${gy}" y2="${gy+gh}" stroke="#ffffff10"/><text x="${px(t)}" y="${gy+gh+16}" text-anchor="middle" fill="#9fb8ac" font-size="11">${t}</text>`;
-gs+=`<text x="${gx+gw/2}" y="${GH-4}" text-anchor="middle" fill="#9fb8ac" font-size="11">Time (${UNIT})</text><line id="cur" y1="${gy}" y2="${gy+gh}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 4"/>`;
+for(let v=0;v<=3;v++)gs+=`<line x1="${gx}" x2="${gx+gw}" y1="${py(v)}" y2="${py(v)}" stroke="#ffffff1c"/><text x="${gx-8}" y="${py(v)+4}" text-anchor="end" fill="#8d949b" font-size="11">${v} V</text>`;
+for(let t=0;t<=TMAX;t+=2)gs+=`<line x1="${px(t)}" x2="${px(t)}" y1="${gy}" y2="${gy+gh}" stroke="#ffffff10"/><text x="${px(t)}" y="${gy+gh+16}" text-anchor="middle" fill="#8d949b" font-size="11">${t}</text>`;
+gs+=`<text x="${gx+gw/2}" y="${GH-4}" text-anchor="middle" fill="#8d949b" font-size="11">Time (${UNIT})</text><line id="cur" y1="${gy}" y2="${gy+gh}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 4"/>`;
 RAILS.forEach((r,i)=>gs+=`<path id="gp${i}" class="gc" style="stroke:${r.c};color:${r.c}"/><circle id="gh${i}" r="4.5" fill="${r.c}" style="filter:drop-shadow(0 0 6px ${r.c})"/>`);
 $('gsv').innerHTML=gs;
 $('gl').innerHTML=RAILS.map((r,i)=>`<div><i style="background:${r.c}"></i>${r.n} <b id="gr${i}">0.00 V</b></div>`).join('');
@@ -366,8 +507,8 @@ function graph(p){
   cur.setAttribute('x1',px(tn));cur.setAttribute('x2',px(tn));
 }
 
-/* Colour journey: the page palette drifts from section to section as you scroll. Edit TH to change it: [element, background, panel, accent] as RGB */
-const TH=[['#hero',[6,42,34],[10,58,48],[95,240,208]],['#fuse',[7,20,44],[12,36,72],[108,196,255]],['.stats',[24,14,48],[38,24,78],[184,156,255]],['#stack',[20,22,32],[32,36,52],[255,138,160]],['#eng',[4,34,34],[8,54,52],[95,240,208]],['.mk',[36,22,10],[58,36,16],[242,196,109]]].map(a=>({e:document.querySelector(a[0]),c:a.slice(1)}));
+/* Colour journey: the page palette drifts between near-black tones as you scroll. Edit TH: [element, background, panel, accent] as RGB */
+const TH=[['#ti',[5,6,7],[13,16,20],[108,183,255]],['.mani',[5,6,7],[13,16,20],[201,206,211]],['.stats',[6,9,14],[14,22,34],[108,183,255]],['#pow',[6,8,11],[16,20,28],[108,183,255]],['#stack',[7,8,11],[18,21,28],[150,170,255]],['#eng',[5,7,9],[12,18,22],[108,183,255]],['.mk',[10,8,6],[28,22,16],[230,194,139]],['#bey',[3,3,4],[10,10,12],[201,206,211]]].map(a=>({e:document.querySelector(a[0]),c:a.slice(1)}));
 const rs=document.documentElement.style,mixc=(a,b,u)=>a.map((x,i)=>Math.round(x+(b[i]-x)*u)).join(',');
 function theme(){
   const m=scrollY+innerHeight*.5,ys=TH.map(t=>scrollY+t.e.getBoundingClientRect().top);
@@ -384,12 +525,12 @@ function mani(){const r=mn.getBoundingClientRect(),p=clamp((innerHeight*.82-r.to
 
 /* PCB layers: names, colours and descriptions. EDIT HERE */
 const LAYERS=[
-  {name:'Top Layer',c:'#ff3b3b',d:'Component side: the FPGA, regulators and connectors sit here with surface routing.',fp:1},
+  {name:'Top Layer',c:'#ff4d4d',d:'Component side: the FPGA, regulators and connectors sit here with surface routing.',fp:1},
   {name:'GND1',c:'#6fd0ff',d:'Ground plane just below the top layer, giving signals a short return path.',plane:1},
-  {name:'SIG1',c:'#d9a521',d:'Inner signal routing layer between the ground planes.'},
+  {name:'SIG1',c:'#e6b422',d:'Inner signal routing layer between the ground planes.'},
   {name:'PWR',c:'#2ee27a',d:'Power distribution layer for the board supply rails.',plane:1},
   {name:'GND2',c:'#a07bff',d:'Second ground plane that shields the inner layers from the bottom side.',plane:1},
-  {name:'Bottom Layer',c:'#4d5bff',d:'Bottom side routing and components.'}
+  {name:'Bottom Layer',c:'#5b6bff',d:'Bottom side routing and components.'}
 ];
 const st=$('stack3d'),tabs=$('tabs'),info=$('info'),scene=$('scene'),wrap=$('stack');let sel=-1;
 const show=()=>{
@@ -407,11 +548,40 @@ LAYERS.forEach((L,i)=>{
 show();
 function stack(){
   const r=wrap.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight)),gap=6+p*38;
-  /* scale the stack so its whole exploded height fits inside the scene, so it never covers the text */
   const k=Math.min(1,scene.clientHeight/(250+gap*5*.55),scene.clientWidth/560);
   st.style.setProperty('--gap',gap.toFixed(1));
   st.style.transform=`scale(${k}) rotateX(${60-p*6}deg) rotateZ(${-34+p*16}deg)`;
 }
+
+/* ===== Built for Beyond finale: letters blow in from the right, a star-warp builds with scroll ===== */
+const bey=$('bey'),bsub=$('bsub'),bcred=$('bcred'),bglow=$('bglow'),bch=[];
+document.querySelectorAll('.bl').forEach(l=>{
+  l.innerHTML=[...l.dataset.t].map(c=>c===' '?'<span class="bch sp"></span>':'<span class="bch">'+c+'</span>').join('');
+});
+document.querySelectorAll('.bch:not(.sp)').forEach(c=>bch.push(c));
+function beyScene(){
+  const r=bey.getBoundingClientRect(),pb=clamp(-r.top/(r.height-innerHeight));S.pb=pb;
+  bch.forEach((c,i)=>{const q=ease(clamp((pb-.04)*3.6-i*.07));c.style.opacity=q;c.style.transform=`translateX(${(1-q)*140}px) scale(${1+(1-q)*.2})`;c.style.filter=`blur(${(1-q)*9}px)`});
+  bsub.style.opacity=clamp((pb-.55)/.15);bcred.style.opacity=clamp((pb-.7)/.15);bglow.style.opacity=clamp((pb-.3)/.5);
+  $('bt').style.transform=`scale(${1+pb*.1}) translateY(${-pb*30}px)`;
+}
+(function(){
+  const cv=$('warp'),cx=cv.getContext('2d');let W=0,H=0,dpr=1,st=[];
+  function rs(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;st=Array.from({length:W<700?170:340},()=>({a:Math.random()*6.283,r:Math.random(),s:.4+Math.random()*1.1,b:Math.random()<.2}))}
+  function fr(now){
+    requestAnimationFrame(fr);
+    const rc=bey.getBoundingClientRect();if(rc.bottom<0||rc.top>innerHeight||!W)return;
+    cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+    const R=Math.hypot(W,H)/2,v=.06+S.pb*1.15,t=now/1000;cx.lineCap='round';
+    for(const s of st){
+      const u=(s.r+t*.07*s.s*(.3+v))%1,r=u*u*R,len=3+v*90*u*s.s;
+      cx.strokeStyle=s.b?'#6cb7ff':'#d6dade';cx.globalAlpha=Math.min(1,u*1.1);cx.lineWidth=.6+u*1.5;
+      cx.beginPath();cx.moveTo(W/2+Math.cos(s.a)*r,H/2+Math.sin(s.a)*r);cx.lineTo(W/2+Math.cos(s.a)*Math.max(0,r-len),H/2+Math.sin(s.a)*Math.max(0,r-len));cx.stroke();
+    }
+    cx.globalAlpha=1;
+  }
+  rs();addEventListener('resize',rs);requestAnimationFrame(fr);
+})();
 
 /* Engines, split names, scroll handlers */
 document.querySelectorAll('.eq').forEach(e=>e.innerHTML=Array.from({length:14},(_,i)=>`<i style="--k:${(i*7)%11}"></i>`).join(''));
@@ -419,7 +589,7 @@ document.querySelectorAll('[data-split]').forEach(n=>n.innerHTML=[...n.textConte
 document.querySelectorAll('h2').forEach(h=>h.innerHTML=`<span>${h.textContent}</span>`);
 document.querySelectorAll('.blk').forEach((b,i)=>{b.style.setProperty('--k',i);b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')})});
 const prog=$('prog');
-function onScroll(){theme();fuse();stack();mani();prog.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'}
+function onScroll(){theme();tiScene();stack();mani();beyScene();prog.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{
